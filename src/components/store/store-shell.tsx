@@ -43,6 +43,7 @@ export function StoreHeader(): ReactElement {
               NEW ARRIVALS
             </Link>
             <Link to="/campaigns">COLLECTIONS</Link>
+            <Link to="/story">ABOUT</Link>
             <Link to="/sustainability" className="nav-extra">
               OUR APPROACH
             </Link>
@@ -188,6 +189,14 @@ export function StoreHeader(): ReactElement {
                 }}
               >
                 Sustainability
+              </Link>
+              <Link
+                to="/story"
+                onClick={() => {
+                  setPanel("");
+                }}
+              >
+                About us
               </Link>
               <Button
                 variant="fashionIcon"
@@ -538,7 +547,7 @@ export function StoreFooter(): ReactElement {
             <h3>THE WORLD OF KALISTÉA</h3>
             <ul>
               <li>
-                <Link to="/story">Our Story</Link>
+                <Link to="/story">About Us</Link>
               </li>
               <li>
                 <Link to="/sustainability">Sustainability</Link>

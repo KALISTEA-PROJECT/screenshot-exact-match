@@ -4,9 +4,12 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import campaign from "@/assets/kalistea-campaign.jpg";
-import editorial from "@/assets/kalistea-editorial.jpg";
-import { products } from "@/lib/catalog";
+import marketDuo from "@/assets/photos/market-duo.jpg";
+import marketFruit from "@/assets/photos/market-fruit.jpg";
+import mirrorDuo from "@/assets/photos/mirror-duo.jpg";
+import sunsetBoard from "@/assets/photos/sunset-board.jpg";
+import terracottaDuo from "@/assets/photos/terracotta-duo.jpg";
+import yellowScooter from "@/assets/photos/yellow-scooter.jpg";
 
 export const principles: readonly { readonly title: string; readonly copy: string }[] = [
   {
@@ -57,9 +60,12 @@ export function IntentionSection(): ReactElement {
 export function Lookbook(): ReactElement {
   const [image, setImage] = useState<string | null>(null);
   const shots = [
-    { src: campaign, alt: "KALISTÉA summer campaign by the Mediterranean sea" },
-    { src: editorial, alt: "An unhurried afternoon by the water" },
-    { src: products[3]?.image ?? campaign, alt: "The Isla bandeau in warm terracotta" },
+    { src: sunsetBoard, alt: "A surfboard silhouette against the evening sea" },
+    { src: mirrorDuo, alt: "Cacao and sky blue sets at the beach house" },
+    { src: marketFruit, alt: "Picking fruit at a roadside market" },
+    { src: yellowScooter, alt: "A ride along the coast road on a yellow scooter" },
+    { src: terracottaDuo, alt: "A slow afternoon in warm earth tones" },
+    { src: marketDuo, alt: "Plum and coral bikinis beside the fruit stall" },
   ];
   return (
     <section className="section-shell">

@@ -22,6 +22,7 @@ export function ProductCard({
       <div className="product-photo">
         <Link to="/product/$id" params={{ id: product.id }}>
           <img src={product.image} alt={`${product.name} in ${product.color}`} loading="lazy" />
+          <img className="product-hover" src={product.hoverImage} alt="" loading="lazy" />
         </Link>
         {tag.length > 0 && <span className="product-tag">{tag}</span>}
         <Button

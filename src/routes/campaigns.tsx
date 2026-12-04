@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Lookbook } from "@/components/store/editorial";
+import { PhotoSpread } from "@/components/store/photo-spread";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/page-head";
-import campaign from "@/assets/kalistea-campaign.jpg";
+import marketFruit from "@/assets/photos/market-fruit.jpg";
+import marketPlum from "@/assets/photos/market-plum.jpg";
 export const Route = createFileRoute("/campaigns")({
   head: () =>
     pageHead(
@@ -16,10 +18,12 @@ function Campaigns() {
   return (
     <>
       <section className="editorial-band">
-        <img
-          className="editorial-image"
-          src={campaign}
-          alt="The coastal collection — KALISTÉA summer campaign"
+        <PhotoSpread
+          priority
+          photos={[
+            { src: marketPlum, alt: "The coastal collection — KALISTÉA summer campaign" },
+            { src: marketFruit, alt: "Fresh fruit and warm shade at the market" },
+          ]}
         />
         <div className="editorial-copy">
           <span className="eyebrow">SUMMER 2026 · VOL. 01</span>

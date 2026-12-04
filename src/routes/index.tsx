@@ -5,8 +5,17 @@ import { ProductCard } from "@/components/store/product-card";
 import { IntentionSection, Lookbook } from "@/components/store/editorial";
 import { products } from "@/lib/catalog";
 import { pageHead } from "@/lib/page-head";
-import campaign from "@/assets/kalistea-campaign.jpg";
-import editorial from "@/assets/kalistea-editorial.jpg";
+import { PhotoSpread } from "@/components/store/photo-spread";
+import beachHouse from "@/assets/photos/beach-house.jpg";
+import cacaoCoconut from "@/assets/photos/cacao-coconut.jpg";
+import cacaoTable from "@/assets/photos/cacao-table.jpg";
+import goldenPalms from "@/assets/photos/golden-palms.jpg";
+import palmShore from "@/assets/photos/palm-shore.jpg";
+import skyBoard from "@/assets/photos/sky-board.jpg";
+import skySurf from "@/assets/photos/sky-surf.jpg";
+import sunsetBoard from "@/assets/photos/sunset-board.jpg";
+import terracottaDetail from "@/assets/photos/terracotta-detail.jpg";
+import yellowScooter from "@/assets/photos/yellow-scooter.jpg";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -17,15 +26,22 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 function Index() {
-  const categories = ["Bikini Tops", "Bikini Bottoms", "One-Pieces", "Resortwear"];
+  const categories = [
+    { name: "Bikini Tops", image: terracottaDetail },
+    { name: "Bikini Bottoms", image: skySurf },
+    { name: "One-Pieces", image: cacaoTable },
+    { name: "Resortwear", image: yellowScooter },
+  ];
   return (
     <>
       <section className="hero">
-        <img
-          className="hero-image"
-          src={campaign}
-          alt="KALISTÉA swimwear campaign on a sunlit Mediterranean coastline"
-          fetchPriority="high"
+        <PhotoSpread
+          priority
+          photos={[
+            { src: sunsetBoard, alt: "Carrying a surfboard along the shore at sunset" },
+            { src: goldenPalms, alt: "Golden hour beneath the palms in a cacao bikini" },
+            { src: skyBoard, alt: "A sky blue bikini and a yellow surfboard at dusk" },
+          ]}
         />
         <div className="hero-content">
           <span className="eyebrow">KALISTÉA · SUMMER 2026</span>
@@ -74,11 +90,11 @@ function Index() {
         </div>
       </section>
       <section className="editorial-band">
-        <img
-          src={editorial}
-          alt="A quiet summer moment on a Mediterranean beach"
-          className="editorial-image"
-          loading="lazy"
+        <PhotoSpread
+          photos={[
+            { src: palmShore, alt: "A fresh coconut on a palm-lined beach" },
+            { src: cacaoCoconut, alt: "Resting on the sand in a cacao underwire bikini" },
+          ]}
         />
         <div className="editorial-copy">
           <span className="eyebrow">THE COASTAL COLLECTION</span>
@@ -104,15 +120,16 @@ function Index() {
           </div>
         </div>
         <div className="category-grid">
-          {categories.map((category, index) => (
-            <Link className="category" key={category} to="/shop" search={{ category }}>
-              <img
-                src={products[index === 3 ? 4 : index]?.image ?? campaign}
-                alt={`Shop KALISTÉA ${category}`}
-                loading="lazy"
-              />
+          {categories.map((category) => (
+            <Link
+              className="category"
+              key={category.name}
+              to="/shop"
+              search={{ category: category.name }}
+            >
+              <img src={category.image} alt={`Shop KALISTÉA ${category.name}`} loading="lazy" />
               <span className="category-label">
-                {category.toUpperCase()} <ArrowRight className="size-4" strokeWidth={1} />
+                {category.name.toUpperCase()} <ArrowRight className="size-4" strokeWidth={1} />
               </span>
             </Link>
           ))}
@@ -153,7 +170,7 @@ function Index() {
         </div>
       </section>
       <section className="story-band">
-        <img src={campaign} alt="KALISTÉA — born between the ocean and the city" loading="lazy" />
+        <img src={beachHouse} alt="KALISTÉA — born between the ocean and the city" loading="lazy" />
         <div className="story-copy">
           <span className="eyebrow">OUR WORLD, YOUR SUMMER</span>
           <h2>
