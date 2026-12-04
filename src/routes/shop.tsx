@@ -16,7 +16,7 @@ export const Route = createFileRoute("/shop")({
   head: () =>
     pageHead(
       "Shop swimwear & resortwear",
-      "Explore SOLÉA swimwear: timeless bikini tops, considered bottoms, elegant one-pieces and effortless resortwear.",
+      "Explore KALISTÉA swimwear: timeless bikini tops, considered bottoms, elegant one-pieces and effortless resortwear.",
     ),
   component: Shop,
 });
@@ -51,7 +51,7 @@ function Shop() {
   return (
     <>
       <section className="collection-heading">
-        <span className="eyebrow">THE SOLÉA COLLECTION</span>
+        <span className="eyebrow">THE KALISTÉA COLLECTION</span>
         <h1>
           {search.edit === "new" ? "New arrivals" : category === "All" ? "The swim edit" : category}
         </h1>

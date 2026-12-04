@@ -4,7 +4,7 @@ const pages: readonly { readonly slug: string; readonly title: string; readonly 
   {
     slug: "contact",
     title: "Here for you.",
-    text: "Our customer care team will be available when SOLÉA launches. Contact details will appear here before the store opens.",
+    text: "Our customer care team will be available when KALISTÉA launches. Contact details will appear here before the store opens.",
   },
   {
     slug: "shipping-delivery",
@@ -14,7 +14,7 @@ const pages: readonly { readonly slug: string; readonly title: string; readonly 
   {
     slug: "returns-exchanges",
     title: "Returns & exchanges",
-    text: "We want you to love your SOLÉA pieces. Our full returns and exchanges policy will be published before the store opens. No purchases or returns are processed in this preview.",
+    text: "We want you to love your KALISTÉA pieces. Our full returns and exchanges policy will be published before the store opens. No purchases or returns are processed in this preview.",
   },
   {
     slug: "size-guide",
@@ -24,7 +24,7 @@ const pages: readonly { readonly slug: string; readonly title: string; readonly 
   {
     slug: "faq",
     title: "A few good answers.",
-    text: "Can I place an order? Not yet — this is a preview collection. Are payments connected? No. Are the products real? These are sample products for the SOLÉA concept. You can explore the collection, try the bag and save pieces to your wishlist during your visit.",
+    text: "Can I place an order? Not yet — this is a preview collection. Are payments connected? No. Are the products real? These are sample products for the KALISTÉA concept. You can explore the collection, try the bag and save pieces to your wishlist during your visit.",
   },
   {
     slug: "privacy-policy",
@@ -34,12 +34,12 @@ const pages: readonly { readonly slug: string; readonly title: string; readonly 
   {
     slug: "terms",
     title: "Terms of use",
-    text: "SOLÉA is a fictional swimwear concept. Prices, sizing, photography and product descriptions are illustrative. No sales contract is created by using the preview shopping bag. Full terms of sale will be available before launch.",
+    text: "KALISTÉA is a fictional swimwear concept. Prices, sizing, photography and product descriptions are illustrative. No sales contract is created by using the preview shopping bag. Full terms of sale will be available before launch.",
   },
   {
     slug: "cookie-policy",
     title: "Cookie policy",
-    text: "The SOLÉA preview shopping bag does not use browser storage or cookies. Hosting services may use essential operational technologies. A complete cookie policy will be confirmed before launch.",
+    text: "The KALISTÉA preview shopping bag does not use browser storage or cookies. Hosting services may use essential operational technologies. A complete cookie policy will be confirmed before launch.",
   },
 ];
 export const Route = createFileRoute("/info/$slug")({
@@ -47,12 +47,12 @@ export const Route = createFileRoute("/info/$slug")({
     pages.find((page) => page.slug === params.slug) ?? {
       slug: params.slug,
       title: "A little more information",
-      text: "More from the world of SOLÉA will be available soon.",
+      text: "More from the world of KALISTÉA will be available soon.",
     },
   head: ({ loaderData }) =>
     pageHead(
       loaderData?.title ?? "Information",
-      loaderData?.text ?? "Customer care and information from SOLÉA Swim.",
+      loaderData?.text ?? "Customer care and information from KALISTÉA Swim.",
     ),
   component: Information,
 });
@@ -60,7 +60,7 @@ function Information() {
   const page = Route.useLoaderData();
   return (
     <section className="information-page">
-      <span className="eyebrow">SOLÉA · HERE TO HELP</span>
+      <span className="eyebrow">KALISTÉA · HERE TO HELP</span>
       <h1>{page.title}</h1>
       <p>{page.text}</p>
     </section>

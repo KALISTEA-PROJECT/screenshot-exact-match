@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/page-head";
-import campaign from "@/assets/solea-campaign.jpg.asset.json";
+import campaign from "@/assets/kalistea-campaign.jpg";
 export const Route = createFileRoute("/story")({
   head: () =>
     pageHead(
-      "The SOLÉA story",
-      "Born between the ocean and the city. Discover the inspiration behind SOLÉA's timeless, effortless swimwear.",
+      "The KALISTÉA story",
+      "Born between the ocean and the city. Discover the inspiration behind KALISTÉA's timeless, effortless swimwear.",
     ),
   component: Story,
 });
@@ -13,11 +13,11 @@ function Story() {
   return (
     <>
       <section className="story-band">
-        <img src={campaign.url} alt="The coastal world of SOLÉA" />
+        <img src={campaign} alt="The coastal world of KALISTÉA" />
         <div className="story-copy">
           <span className="eyebrow">THE ART OF SUMMER</span>
           <h1 className="section-title">
-            SOLÉA.
+            KALISTÉA.
             <br />
             <i>A feeling of summer.</i>
           </h1>
@@ -31,7 +31,8 @@ function Story() {
         <h2>For the days that stay with you.</h2>
         <p>
           The warm stone beneath your feet. A dip before breakfast. The soft light of a day without
-          plans. SOLÉA began with the feeling of those moments — and the wish to carry them with us.
+          plans. KALISTÉA began with the feeling of those moments — and the wish to carry them with
+          us.
         </p>
         <p>
           We create considered swim silhouettes that feel as natural as the places that inspire

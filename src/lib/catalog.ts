@@ -1,8 +1,8 @@
-import cacao from "@/assets/solea-product-0.jpg.asset.json";
-import ivory from "@/assets/solea-product-1.jpg.asset.json";
-import black from "@/assets/solea-product-2.jpg.asset.json";
-import terracotta from "@/assets/solea-product-3.jpg.asset.json";
-import editorial from "@/assets/solea-editorial.jpg.asset.json";
+import cacao from "@/assets/kalistea-product-0.jpg";
+import ivory from "@/assets/kalistea-product-1.jpg";
+import black from "@/assets/kalistea-product-2.jpg";
+import terracotta from "@/assets/kalistea-product-3.jpg";
+import editorial from "@/assets/kalistea-editorial.jpg";
 
 export interface Product {
   readonly id: string;
@@ -24,7 +24,7 @@ export const products: readonly Product[] = [
     swatch: "cacao",
     category: "Bikini Tops",
     style: "Triangle",
-    image: cacao.url,
+    image: cacao,
     description:
       "Sun-washed minimalism meets an effortless fit. Our signature triangle top, made for slow days and saltwater swims.",
   },
@@ -36,7 +36,7 @@ export const products: readonly Product[] = [
     swatch: "ivory",
     category: "Bikini Bottoms",
     style: "High-rise",
-    image: ivory.url,
+    image: ivory,
     description:
       "A softly sculpted silhouette with a flattering high waist. Considered coverage, effortless confidence.",
   },
@@ -48,7 +48,7 @@ export const products: readonly Product[] = [
     swatch: "black",
     category: "One-Pieces",
     style: "One-piece",
-    image: black.url,
+    image: black,
     description:
       "A timeless scoop neck and clean lines. The one-piece that takes you from morning swims to evenings by the sea.",
   },
@@ -60,7 +60,7 @@ export const products: readonly Product[] = [
     swatch: "terracotta",
     category: "Bikini Tops",
     style: "Bandeau",
-    image: terracotta.url,
+    image: terracotta,
     description:
       "A sun-kissed shade and softly gathered bandeau. An understated statement, designed to feel like summer.",
   },
@@ -72,7 +72,7 @@ export const products: readonly Product[] = [
     swatch: "ivory",
     category: "Resortwear",
     style: "Full coverage",
-    image: editorial.url,
+    image: editorial,
     description:
       "Light, easy and endlessly versatile. A flowing linen layer for the moments between the beach and everywhere else.",
   },
