@@ -83,9 +83,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SOLÉA Swim — The art of summer" },
+      { title: "KALISTÉA Swim — The art of summer" },
       { name: "description", content: "Considered swimwear for sun, movement and endless summer." },
-      { property: "og:title", content: "SOLÉA Swim — The art of summer" },
+      { property: "og:title", content: "KALISTÉA Swim — The art of summer" },
       {
         property: "og:description",
         content: "Considered swimwear for sun, movement and endless summer.",

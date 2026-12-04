@@ -59,8 +59,8 @@ export function StoreHeader(): ReactElement {
               <Menu strokeWidth={1.3} />
             </Button>
           </div>
-          <Link className="wordmark" to="/" aria-label="SOLÉA home">
-            SOLÉA
+          <Link className="wordmark" to="/" aria-label="KALISTÉA home">
+            KALISTÉA
           </Link>
           <div className="header-tools">
             <Button
@@ -129,10 +129,12 @@ export function StoreHeader(): ReactElement {
                 ? "Your wishlist"
                 : panel === "account"
                   ? "Your account"
-                  : "SOLÉA"}
+                  : "KALISTÉA"}
           </SheetTitle>
           <SheetDescription className="sr-only">
-            {panel === "search" ? "Search the SOLÉA collection" : "Explore your SOLÉA essentials"}
+            {panel === "search"
+              ? "Search the KALISTÉA collection"
+              : "Explore your KALISTÉA essentials"}
           </SheetDescription>
           {panel === "menu" && (
             <nav className="mobile-nav" aria-label="Mobile navigation">
@@ -465,8 +467,8 @@ export function StoreFooter(): ReactElement {
           <span className="eyebrow">LET THE GOOD DAYS FIND YOU</span>
           <h2 className="mt-3">Join the summer list.</h2>
           <p>
-            New collections, quiet escapes and stories from the world of SOLÉA. A little sunshine,
-            delivered.
+            New collections, quiet escapes and stories from the world of KALISTÉA. A little
+            sunshine, delivered.
           </p>
         </div>
         <form
@@ -502,7 +504,7 @@ export function StoreFooter(): ReactElement {
         <div className="footer-columns">
           <div className="footer-brand">
             <Link to="/" className="wordmark">
-              SOLÉA
+              KALISTÉA
             </Link>
             <p>
               For the sun. For the sea.
@@ -533,7 +535,7 @@ export function StoreFooter(): ReactElement {
             </ul>
           </div>
           <div>
-            <h3>THE WORLD OF SOLÉA</h3>
+            <h3>THE WORLD OF KALISTÉA</h3>
             <ul>
               <li>
                 <Link to="/story">Our Story</Link>
@@ -600,7 +602,7 @@ export function StoreFooter(): ReactElement {
             <span>USD $</span>
           </div>
           <div>
-            <span>© 2026 SOLÉA Swim</span>
+            <span>© 2026 KALISTÉA Swim</span>
             <Link to="/info/$slug" params={{ slug: "privacy-policy" }}>
               Privacy Policy
             </Link>

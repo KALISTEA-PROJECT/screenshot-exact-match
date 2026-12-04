@@ -4,8 +4,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import campaign from "@/assets/solea-campaign.jpg.asset.json";
-import editorial from "@/assets/solea-editorial.jpg.asset.json";
+import campaign from "@/assets/kalistea-campaign.jpg";
+import editorial from "@/assets/kalistea-editorial.jpg";
 import { products } from "@/lib/catalog";
 
 export const principles: readonly { readonly title: string; readonly copy: string }[] = [
@@ -57,9 +57,9 @@ export function IntentionSection(): ReactElement {
 export function Lookbook(): ReactElement {
   const [image, setImage] = useState<string | null>(null);
   const shots = [
-    { src: campaign.url, alt: "SOLÉA summer campaign by the Mediterranean sea" },
-    { src: editorial.url, alt: "An unhurried afternoon by the water" },
-    { src: products[3]?.image ?? campaign.url, alt: "The Isla bandeau in warm terracotta" },
+    { src: campaign, alt: "KALISTÉA summer campaign by the Mediterranean sea" },
+    { src: editorial, alt: "An unhurried afternoon by the water" },
+    { src: products[3]?.image ?? campaign, alt: "The Isla bandeau in warm terracotta" },
   ];
   return (
     <section className="section-shell">
@@ -96,11 +96,11 @@ export function Lookbook(): ReactElement {
         }}
       >
         <DialogContent className="gallery-content">
-          <DialogTitle className="sr-only">Summer, unfiltered — SOLÉA campaign</DialogTitle>
+          <DialogTitle className="sr-only">Summer, unfiltered — KALISTÉA campaign</DialogTitle>
           <DialogDescription className="sr-only">
             Original summer campaign photography
           </DialogDescription>
-          {image !== null && <img src={image} alt="SOLÉA summer campaign enlarged" />}
+          {image !== null && <img src={image} alt="KALISTÉA summer campaign enlarged" />}
         </DialogContent>
       </Dialog>
     </section>

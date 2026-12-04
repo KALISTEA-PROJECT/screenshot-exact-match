@@ -5,14 +5,14 @@ import { ProductCard } from "@/components/store/product-card";
 import { IntentionSection, Lookbook } from "@/components/store/editorial";
 import { products } from "@/lib/catalog";
 import { pageHead } from "@/lib/page-head";
-import campaign from "@/assets/solea-campaign.jpg.asset.json";
-import editorial from "@/assets/solea-editorial.jpg.asset.json";
+import campaign from "@/assets/kalistea-campaign.jpg";
+import editorial from "@/assets/kalistea-editorial.jpg";
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "The new swim edit",
-      "Discover SOLÉA: premium swimwear, considered silhouettes and sun-filled escapes. Designed for endless summer.",
+      "Discover KALISTÉA: premium swimwear, considered silhouettes and sun-filled escapes. Designed for endless summer.",
     ),
   component: Index,
 });
@@ -23,12 +23,12 @@ function Index() {
       <section className="hero">
         <img
           className="hero-image"
-          src={campaign.url}
-          alt="SOLÉA swimwear campaign on a sunlit Mediterranean coastline"
+          src={campaign}
+          alt="KALISTÉA swimwear campaign on a sunlit Mediterranean coastline"
           fetchPriority="high"
         />
         <div className="hero-content">
-          <span className="eyebrow">SOLÉA · SUMMER 2026</span>
+          <span className="eyebrow">KALISTÉA · SUMMER 2026</span>
           <h1>
             The new
             <br />
@@ -75,7 +75,7 @@ function Index() {
       </section>
       <section className="editorial-band">
         <img
-          src={editorial.url}
+          src={editorial}
           alt="A quiet summer moment on a Mediterranean beach"
           className="editorial-image"
           loading="lazy"
@@ -107,8 +107,8 @@ function Index() {
           {categories.map((category, index) => (
             <Link className="category" key={category} to="/shop" search={{ category }}>
               <img
-                src={products[index === 3 ? 4 : index]?.image ?? campaign.url}
-                alt={`Shop SOLÉA ${category}`}
+                src={products[index === 3 ? 4 : index]?.image ?? campaign}
+                alt={`Shop KALISTÉA ${category}`}
                 loading="lazy"
               />
               <span className="category-label">
@@ -153,7 +153,7 @@ function Index() {
         </div>
       </section>
       <section className="story-band">
-        <img src={campaign.url} alt="SOLÉA — born between the ocean and the city" loading="lazy" />
+        <img src={campaign} alt="KALISTÉA — born between the ocean and the city" loading="lazy" />
         <div className="story-copy">
           <span className="eyebrow">OUR WORLD, YOUR SUMMER</span>
           <h2>
@@ -166,7 +166,7 @@ function Index() {
             confidence and effortless summer days. A feeling, more than a destination.
           </p>
           <Link to="/story" className="text-link">
-            THE SOLÉA STORY <ArrowRight className="size-4" strokeWidth={1} />
+            THE KALISTÉA STORY <ArrowRight className="size-4" strokeWidth={1} />
           </Link>
         </div>
       </section>

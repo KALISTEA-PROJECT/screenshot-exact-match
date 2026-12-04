@@ -2,7 +2,7 @@ export function pageHead(
   title: string,
   description: string,
 ): { meta: { title?: string; name?: string; property?: string; content?: string }[] } {
-  const fullTitle = `${title} | SOLÉA Swim`;
+  const fullTitle = `${title} | KALISTÉA Swim`;
   return {
     meta: [
       { title: fullTitle },

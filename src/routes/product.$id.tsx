@@ -19,7 +19,7 @@ export const Route = createFileRoute("/product/$id")({
   head: ({ loaderData }) =>
     pageHead(
       loaderData?.name ?? "Piece unavailable",
-      loaderData?.description ?? "Explore the SOLÉA swimwear collection.",
+      loaderData?.description ?? "Explore the KALISTÉA swimwear collection.",
     ),
   component: ProductDetail,
 });
