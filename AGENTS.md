@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,6 +28,7 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Linting
@@ -52,3 +54,10 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Storefront architecture
+
+- Keep sample catalog and price/shipping helpers in `src/lib/catalog.ts` so presentation and tests share one source of truth.
+- Keep the demo shopping bag and wishlist in the root StoreProvider's in-memory React state; the storefront has no commerce or persistence service connected.
+- Use shared store components for navigation, product cards and editorial sections, with distinct TanStack content routes so each page has its own metadata.
+- Keep visual tokens and editorial layout rules in `src/styles.css`, with fashion Button variants for consistent controls.

@@ -1,0 +1,49 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/page-head";
+import campaign from "@/assets/solea-campaign.jpg.asset.json";
+export const Route = createFileRoute("/story")({
+  head: () =>
+    pageHead(
+      "The SOLÉA story",
+      "Born between the ocean and the city. Discover the inspiration behind SOLÉA's timeless, effortless swimwear.",
+    ),
+  component: Story,
+});
+function Story() {
+  return (
+    <>
+      <section className="story-band">
+        <img src={campaign.url} alt="The coastal world of SOLÉA" />
+        <div className="story-copy">
+          <span className="eyebrow">THE ART OF SUMMER</span>
+          <h1 className="section-title">
+            SOLÉA.
+            <br />
+            <i>A feeling of summer.</i>
+          </h1>
+          <p className="mt-6">
+            Born between the ocean and the city, our collections are designed for movement,
+            confidence and effortless summer days.
+          </p>
+        </div>
+      </section>
+      <section className="information-page">
+        <h2>For the days that stay with you.</h2>
+        <p>
+          The warm stone beneath your feet. A dip before breakfast. The soft light of a day without
+          plans. SOLÉA began with the feeling of those moments — and the wish to carry them with us.
+        </p>
+        <p>
+          We create considered swim silhouettes that feel as natural as the places that inspire
+          them. Understated, confident and thoughtfully feminine. Because your best summer is the
+          one that feels like you.
+        </p>
+        <h2>Less, but better.</h2>
+        <p>
+          Clean lines. A palette drawn from coastlines. A focus on fit and the way a piece feels. We
+          believe the most beautiful things don't need to shout.
+        </p>
+      </section>
+    </>
+  );
+}

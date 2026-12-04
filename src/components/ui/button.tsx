@@ -16,6 +16,15 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        fashion:
+          "rounded-none bg-primary text-primary-foreground text-[10px] h-12 px-7 hover:bg-primary/85 shadow-none",
+        campaign:
+          "rounded-none border border-campaign text-campaign bg-transparent h-12 px-7 text-[10px] hover:bg-campaign hover:text-primary shadow-none",
+        fashionIcon: "rounded-none bg-transparent text-inherit hover:opacity-60 shadow-none",
+        quickAdd:
+          "rounded-none bg-background/95 text-foreground text-[9px] h-9 hover:bg-background shadow-none",
+        fashionOutline:
+          "rounded-none border border-border bg-transparent text-foreground h-11 text-[10px] hover:bg-secondary shadow-none",
       },
       size: {
         default: "h-9 px-4 py-2",
