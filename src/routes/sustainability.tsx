@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { IntentionSection } from "@/components/store/editorial";
+import { PhotoSpread } from "@/components/store/photo-spread";
 import { pageHead } from "@/lib/page-head";
-import editorial from "@/assets/kalistea-editorial.jpg";
+import cacaoTable from "@/assets/photos/cacao-table.jpg";
+import fruitSarong from "@/assets/photos/fruit-sarong.jpg";
 export const Route = createFileRoute("/sustainability")({
   head: () =>
     pageHead(
@@ -14,10 +16,15 @@ function Sustainability() {
   return (
     <>
       <section className="editorial-band">
-        <img
-          className="editorial-image"
-          src={editorial}
-          alt="A quiet coastline — inspiration for a considered kind of summer"
+        <PhotoSpread
+          priority
+          photos={[
+            {
+              src: fruitSarong,
+              alt: "Gathered fruit, inspiration for a considered kind of summer",
+            },
+            { src: cacaoTable, alt: "Natural wood and shell details at the beach house" },
+          ]}
         />
         <div className="editorial-copy">
           <span className="eyebrow">THE KALISTÉA PHILOSOPHY</span>

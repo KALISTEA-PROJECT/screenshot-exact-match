@@ -94,7 +94,7 @@ function Shop() {
             setColor(event.target.value);
           }}
         >
-          {["All", "Cacao", "Ivory", "Noir", "Terracotta"].map((value) => (
+          {["All", "Noir", "Plum", "Sky", "Terracotta"].map((value) => (
             <option key={value} value={value}>
               {value === "All" ? "Colour" : value}
             </option>

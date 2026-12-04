@@ -1,8 +1,13 @@
-import cacao from "@/assets/kalistea-product-0.jpg";
-import ivory from "@/assets/kalistea-product-1.jpg";
-import black from "@/assets/kalistea-product-2.jpg";
-import terracotta from "@/assets/kalistea-product-3.jpg";
-import editorial from "@/assets/kalistea-editorial.jpg";
+import fruitSarong from "@/assets/photos/fruit-sarong.jpg";
+import marketPlum from "@/assets/photos/market-plum.jpg";
+import noirBar from "@/assets/photos/noir-bar.jpg";
+import noirWall from "@/assets/photos/noir-wall.jpg";
+import plumTriangle from "@/assets/photos/plum-triangle.jpg";
+import skyBoard from "@/assets/photos/sky-board.jpg";
+import skySurf from "@/assets/photos/sky-surf.jpg";
+import terracottaDetail from "@/assets/photos/terracotta-detail.jpg";
+import terracottaShells from "@/assets/photos/terracotta-shells.jpg";
+import yellowScooter from "@/assets/photos/yellow-scooter.jpg";
 
 export interface Product {
   readonly id: string;
@@ -13,6 +18,7 @@ export interface Product {
   readonly category: string;
   readonly style: string;
   readonly image: string;
+  readonly hoverImage: string;
   readonly description: string;
 }
 export const products: readonly Product[] = [
@@ -20,11 +26,12 @@ export const products: readonly Product[] = [
     id: "marea-triangle-top",
     name: "Marea Triangle Bikini Top",
     price: 89,
-    color: "Cacao",
-    swatch: "cacao",
+    color: "Plum",
+    swatch: "plum",
     category: "Bikini Tops",
     style: "Triangle",
-    image: cacao,
+    image: plumTriangle,
+    hoverImage: marketPlum,
     description:
       "Sun-washed minimalism meets an effortless fit. Our signature triangle top, made for slow days and saltwater swims.",
   },
@@ -32,11 +39,12 @@ export const products: readonly Product[] = [
     id: "sol-high-rise-bottom",
     name: "Sol High-Rise Bikini Bottom",
     price: 79,
-    color: "Ivory",
-    swatch: "ivory",
+    color: "Sky",
+    swatch: "sky",
     category: "Bikini Bottoms",
     style: "High-rise",
-    image: ivory,
+    image: skyBoard,
+    hoverImage: skySurf,
     description:
       "A softly sculpted silhouette with a flattering high waist. Considered coverage, effortless confidence.",
   },
@@ -48,7 +56,8 @@ export const products: readonly Product[] = [
     swatch: "black",
     category: "One-Pieces",
     style: "One-piece",
-    image: black,
+    image: noirBar,
+    hoverImage: noirWall,
     description:
       "A timeless scoop neck and clean lines. The one-piece that takes you from morning swims to evenings by the sea.",
   },
@@ -60,7 +69,8 @@ export const products: readonly Product[] = [
     swatch: "terracotta",
     category: "Bikini Tops",
     style: "Bandeau",
-    image: terracotta,
+    image: terracottaShells,
+    hoverImage: terracottaDetail,
     description:
       "A sun-kissed shade and softly gathered bandeau. An understated statement, designed to feel like summer.",
   },
@@ -68,11 +78,12 @@ export const products: readonly Product[] = [
     id: "terra-linen-sarong",
     name: "Terra Linen Sarong",
     price: 115,
-    color: "Ivory",
-    swatch: "ivory",
+    color: "Noir",
+    swatch: "black",
     category: "Resortwear",
     style: "Full coverage",
-    image: editorial,
+    image: fruitSarong,
+    hoverImage: yellowScooter,
     description:
       "Light, easy and endlessly versatile. A flowing linen layer for the moments between the beach and everywhere else.",
   },
