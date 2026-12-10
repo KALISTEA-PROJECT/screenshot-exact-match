@@ -1,40 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/page-head";
+import { BrandName, BrandText } from "@/components/store/brand-name";
+import { ContactPage } from "@/components/store/contact-page";
+import { LegalPage } from "@/components/store/legal-page";
+import { findLegalDocument } from "@/lib/legal";
 const pages: readonly { readonly slug: string; readonly title: string; readonly text: string }[] = [
   {
     slug: "contact",
-    title: "Here for you.",
-    text: "Our customer care team will be available when KALISTÉA launches. Contact details will appear here before the store opens.",
-  },
-  {
-    slug: "shipping-delivery",
-    title: "Shipping & delivery",
-    text: "Complimentary express shipping on orders over $250. This is a preview collection; orders cannot currently be placed. Delivery locations, timeframes and shipping rates will be published before launch.",
-  },
-  {
-    slug: "returns-exchanges",
-    title: "Returns & exchanges",
-    text: "We want you to love your KALISTÉA pieces. Our full returns and exchanges policy will be published before the store opens. No purchases or returns are processed in this preview.",
+    title: "Contact Us",
+    text: "Need to reach us? Write to the KALISTÉA team at info@kalisteaswimwear.com or on Instagram @kalisteaswim.",
   },
   {
     slug: "size-guide",
     title: "Find your fit.",
-    text: "Our sample collection offers XS, S, M, L and XL. Open the size guide on any product page to view sample measurements. Final measurements will be confirmed before launch.",
+    text: "Our sample collection offers sizes S, M and L. Open the size guide on any product page to view sample measurements. Final measurements will be confirmed before launch.",
   },
   {
     slug: "faq",
     title: "A few good answers.",
     text: "Can I place an order? Not yet — this is a preview collection. Are payments connected? No. Are the products real? These are sample products for the KALISTÉA concept. You can explore the collection, try the bag and save pieces to your wishlist during your visit.",
-  },
-  {
-    slug: "privacy-policy",
-    title: "Privacy policy",
-    text: "This preview does not accept payments, create customer accounts or save newsletter subscriptions. Your shopping bag and wishlist exist only during your current visit. A full privacy policy will be published before launch.",
-  },
-  {
-    slug: "terms",
-    title: "Terms of use",
-    text: "KALISTÉA is a fictional swimwear concept. Prices, sizing, photography and product descriptions are illustrative. No sales contract is created by using the preview shopping bag. Full terms of sale will be available before launch.",
   },
   {
     slug: "cookie-policy",
@@ -43,12 +27,19 @@ const pages: readonly { readonly slug: string; readonly title: string; readonly 
   },
 ];
 export const Route = createFileRoute("/info/$slug")({
-  loader: ({ params }) =>
-    pages.find((page) => page.slug === params.slug) ?? {
-      slug: params.slug,
-      title: "A little more information",
-      text: "More from the world of KALISTÉA will be available soon.",
-    },
+  loader: ({ params }) => {
+    const legal = findLegalDocument(params.slug);
+    if (legal !== undefined) {
+      return { slug: legal.slug, title: legal.title, text: legal.intro };
+    }
+    return (
+      pages.find((page) => page.slug === params.slug) ?? {
+        slug: params.slug,
+        title: "A little more information",
+        text: "More from the world of KALISTÉA will be available soon.",
+      }
+    );
+  },
   head: ({ loaderData }) =>
     pageHead(
       loaderData?.title ?? "Information",
@@ -58,11 +49,22 @@ export const Route = createFileRoute("/info/$slug")({
 });
 function Information() {
   const page = Route.useLoaderData();
+  if (page.slug === "contact") {
+    return <ContactPage />;
+  }
+  const legal = findLegalDocument(page.slug);
+  if (legal !== undefined) {
+    return <LegalPage document={legal} />;
+  }
   return (
     <section className="information-page">
-      <span className="eyebrow">KALISTÉA · HERE TO HELP</span>
+      <span className="eyebrow">
+        <BrandName /> · HERE TO HELP
+      </span>
       <h1>{page.title}</h1>
-      <p>{page.text}</p>
+      <p>
+        <BrandText text={page.text} />
+      </p>
     </section>
   );
 }

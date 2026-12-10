@@ -7,7 +7,7 @@ interface StoreState {
   readonly favorites: readonly string[];
   readonly bagOpen: boolean;
   readonly setBagOpen: (open: boolean) => void;
-  readonly addItem: (product: Product, size: string, quantity?: number) => void;
+  readonly addItem: (product: Product, size: string, quantity?: number, color?: string) => void;
   readonly changeQuantity: (productId: string, size: string, difference: number) => void;
   readonly removeItem: (productId: string, size: string) => void;
   readonly toggleFavorite: (id: string) => void;
@@ -17,7 +17,7 @@ export function StoreProvider({ children }: { readonly children: ReactNode }): R
   const [items, setItems] = useState<readonly BagItem[]>([]);
   const [favorites, setFavorites] = useState<readonly string[]>([]);
   const [bagOpen, setBagOpen] = useState(false);
-  function addItem(product: Product, size: string, quantity = 1): void {
+  function addItem(product: Product, size: string, quantity = 1, color?: string): void {
     setItems((current) => {
       const existing = current.find((item) => item.productId === product.id && item.size === size);
       if (existing !== undefined) {
@@ -25,7 +25,12 @@ export function StoreProvider({ children }: { readonly children: ReactNode }): R
           item === existing ? { ...item, quantity: item.quantity + quantity } : item,
         );
       }
-      return [...current, { productId: product.id, size, quantity }];
+      return [
+        ...current,
+        color === undefined
+          ? { productId: product.id, size, quantity }
+          : { productId: product.id, size, quantity, color },
+      ];
     });
     setBagOpen(true);
   }

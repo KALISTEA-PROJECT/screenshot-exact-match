@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { IntentionSection } from "@/components/store/editorial";
 import { PhotoSpread } from "@/components/store/photo-spread";
 import { pageHead } from "@/lib/page-head";
+import { BrandName } from "@/components/store/brand-name";
 import cacaoTable from "@/assets/photos/cacao-table.jpg";
 import fruitSarong from "@/assets/photos/fruit-sarong.jpg";
 export const Route = createFileRoute("/sustainability")({
@@ -27,7 +28,9 @@ function Sustainability() {
           ]}
         />
         <div className="editorial-copy">
-          <span className="eyebrow">THE KALISTÉA PHILOSOPHY</span>
+          <span className="eyebrow">
+            THE <BrandName /> PHILOSOPHY
+          </span>
           <h1 className="section-title">
             A lighter footprint.
             <br />
@@ -48,7 +51,7 @@ function Sustainability() {
           longer.
         </p>
         <p>
-          KALISTÉA is a concept collection. Fabric composition, sourcing details and any
+          <BrandName /> is a concept collection. Fabric composition, sourcing details and any
           certifications will be verified and published before products are offered for sale. Our
           intentions are not a substitute for verified impact.
         </p>

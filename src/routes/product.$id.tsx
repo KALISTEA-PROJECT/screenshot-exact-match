@@ -1,14 +1,21 @@
 import { useState } from "react";
+import type { ReactElement } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, Heart, Minus, Plus } from "lucide-react";
+import { ArrowRight, Heart, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ProductCard } from "@/components/store/product-card";
+import { ProductGallery } from "@/components/store/product-gallery";
+import { ColorSwatches } from "@/components/store/color-swatches";
+import { z } from "zod";
 import { useStore } from "@/components/store/store-context";
-import { products, sizes, formatPrice } from "@/lib/catalog";
+import { products, sizes, findVariant, formatFullPrice, setSize, soldAsSet } from "@/lib/catalog";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/product/$id")({
+  validateSearch: z.object({
+    color: z.string().optional(),
+  }),
   loader: ({ params }) => {
     const product = products.find((item) => item.id === params.id);
     if (product === undefined) {
@@ -25,104 +32,129 @@ export const Route = createFileRoute("/product/$id")({
 });
 function ProductDetail() {
   const product = Route.useLoaderData();
-  const [size, setSize] = useState("");
-  const [quantity, setQuantity] = useState(1);
+  const isSet = soldAsSet(product);
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const variant = findVariant(product, search.color);
+  const [size, setSizeValue] = useState("");
+  const [topSize, setTopSize] = useState("");
+  const [bottomSize, setBottomSize] = useState("");
   const [sizeGuide, setSizeGuide] = useState(false);
   const [sizeError, setSizeError] = useState(false);
   const { favorites, toggleFavorite, addItem } = useStore();
   const saved = favorites.includes(product.id);
   function addToBag(): void {
+    if (isSet) {
+      if (topSize.length === 0 || bottomSize.length === 0) {
+        setSizeError(true);
+        return;
+      }
+      addItem(product, `${variant.name} / ${setSize(topSize, bottomSize)}`, 1, variant.name);
+      return;
+    }
     if (size.length === 0) {
       setSizeError(true);
       return;
     }
-    addItem(product, size, quantity);
+    addItem(product, `${variant.name} / Size ${size}`, 1, variant.name);
   }
-  return (
-    <>
-      <section className="product-detail">
-        <img
-          className="product-detail-image"
-          src={product.image}
-          alt={`${product.name} in ${product.color}`}
-        />
-        <div className="product-detail-info">
-          <Link to="/shop" className="eyebrow text-muted-foreground">
-            SHOP / {product.category.toUpperCase()}
-          </Link>
-          <h1>{product.name}</h1>
-          <p>{formatPrice(product.price)}</p>
-          <p className="product-description">{product.description}</p>
-          <p className="detail-label">COLOUR — {product.color.toUpperCase()}</p>
-          <div className="detail-swatches">
-            <span
-              className={`swatch swatch-${product.swatch} swatch-selected`}
-              aria-label={product.color}
-            />
-          </div>
-          <div className="flex justify-between items-center mb-3">
-            <p className="detail-label mb-0">SELECT YOUR SIZE</p>
-            <Button
-              variant="fashionIcon"
-              size="sm"
-              className="text-[10px] underline p-0"
+  function sizeRow(
+    label: string,
+    value: string,
+    choose: (next: string) => void,
+    withChart: boolean,
+  ): ReactElement {
+    return (
+      <div className="detail-row">
+        <span className="detail-row-label">{label}</span>
+        <div className="size-boxes" role="group" aria-label={label}>
+          {sizes.map((option) => (
+            <button
+              type="button"
+              key={option}
+              className={value === option ? "selected" : ""}
+              aria-pressed={value === option}
+              onClick={() => {
+                choose(option);
+                setSizeError(false);
+              }}
+            >
+              {option}
+            </button>
+          ))}
+          {withChart && (
+            <button
+              type="button"
+              className="size-chart-link"
               onClick={() => {
                 setSizeGuide(true);
               }}
             >
-              Size guide
-            </Button>
+              SIZE GUIDE
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <>
+      <section className="product-detail">
+        <ProductGallery
+          key={variant.name}
+          photos={variant.images.map((image, index) => ({
+            src: image,
+            alt: `${product.name} in ${variant.name}, photo ${index + 1}`,
+          }))}
+        />
+        <div className="product-detail-info">
+          <Link to="/shop" className="detail-breadcrumb">
+            SHOP / {product.category.toUpperCase()}
+          </Link>
+          <h1>{product.name}</h1>
+          {isSet && <span className="detail-set-tag">TOP + BOTTOM SET</span>}
+          <p className="detail-price">
+            {formatFullPrice(product.price)}{" "}
+            <span>
+              Tax included.{" "}
+              <Link to="/info/$slug" params={{ slug: "shipping-delivery" }}>
+                Shipping
+              </Link>{" "}
+              calculated at checkout.
+            </span>
+          </p>
+          <div className="detail-row">
+            <span className="detail-row-label">
+              Color <strong>{variant.name.toUpperCase()}</strong>
+            </span>
+            <ColorSwatches
+              size="large"
+              variants={product.variants}
+              selected={variant.name}
+              onSelect={(name) => {
+                void navigate({
+                  search: (previous) => ({ ...previous, color: name }),
+                  replace: true,
+                  resetScroll: false,
+                });
+              }}
+            />
           </div>
-          <div className="size-options">
-            {sizes.map((value) => (
-              <Button
-                key={value}
-                variant="fashionOutline"
-                className={size === value ? "selected" : ""}
-                aria-pressed={size === value}
-                onClick={() => {
-                  setSize(value);
-                  setSizeError(false);
-                }}
-              >
-                {value}
-              </Button>
-            ))}
-          </div>
+          {isSet ? (
+            <>
+              {sizeRow("Top size", topSize, setTopSize, true)}
+              {sizeRow("Bottom size", bottomSize, setBottomSize, false)}
+            </>
+          ) : (
+            sizeRow("Size", size, setSizeValue, true)
+          )}
           {sizeError && (
-            <p role="alert" className="text-destructive text-xs mb-5">
-              Please select your size.
+            <p role="alert" className="text-destructive text-xs mb-4">
+              {isSet ? "Please select a top size and a bottom size." : "Please select your size."}
             </p>
           )}
-          <div className="detail-quantity">
-            <Button
-              variant="fashionIcon"
-              size="icon"
-              disabled={quantity === 1}
-              aria-label="Decrease quantity"
-              onClick={() => {
-                setQuantity((value) => Math.max(1, value - 1));
-              }}
-            >
-              <Minus strokeWidth={1} />
-            </Button>
-            <span>{quantity}</span>
-            <Button
-              variant="fashionIcon"
-              size="icon"
-              aria-label="Increase quantity"
-              onClick={() => {
-                setQuantity((value) => value + 1);
-              }}
-            >
-              <Plus strokeWidth={1} />
-            </Button>
-          </div>
-          <Button variant="fashion" className="w-full" onClick={addToBag}>
-            ADD TO BAG <ArrowRight className="ml-auto" strokeWidth={1} />
-          </Button>
-          <Button variant="fashionOutline" className="w-full mt-3" onClick={addToBag}>
-            BUY NOW
+          <Button variant="fashion" className="detail-add w-full" onClick={addToBag}>
+            {isSet ? "ADD THE SET TO CART" : "ADD TO CART"}
           </Button>
           <Button
             variant="fashionIcon"
@@ -135,6 +167,10 @@ function ProductDetail() {
             <Heart strokeWidth={1} fill={saved ? "currentColor" : "none"} />
             {saved ? "SAVED TO WISHLIST" : "ADD TO WISHLIST"}
           </Button>
+          <p className="detail-shipping">
+            <Truck strokeWidth={1.2} /> Free express shipping from $250
+          </p>
+          <p className="product-description">{product.description}</p>
           <div className="product-accordion">
             {[
               {
@@ -147,7 +183,7 @@ function ProductDetail() {
               },
               {
                 title: "FIT & SIZE",
-                text: "Designed for a comfortable, close fit. Choose your usual size. Between sizes? We recommend sizing up. See our size guide for measurements.",
+                text: "Designed for a comfortable, close fit. Choose your usual size. Between sizes? We recommend sizing up. See our size chart for measurements.",
               },
               {
                 title: "CARE",
@@ -199,11 +235,9 @@ function ProductDetail() {
             </thead>
             <tbody>
               {[
-                { label: "XS", bust: "78–82", waist: "60–64", hip: "86–90" },
                 { label: "S", bust: "83–87", waist: "65–69", hip: "91–95" },
                 { label: "M", bust: "88–92", waist: "70–74", hip: "96–100" },
                 { label: "L", bust: "93–97", waist: "75–79", hip: "101–105" },
-                { label: "XL", bust: "98–102", waist: "80–84", hip: "106–110" },
               ].map((row) => (
                 <tr key={row.label} className="border-b border-border">
                   <td className="py-3">{row.label}</td>

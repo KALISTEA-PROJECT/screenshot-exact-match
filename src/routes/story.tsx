@@ -1,204 +1,169 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { Send, Truck } from "lucide-react";
 import type { ReactElement } from "react";
-import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/page-head";
-import { PhotoSpread } from "@/components/store/photo-spread";
-import beachHouse from "@/assets/photos/beach-house.jpg";
-import fruitSarong from "@/assets/photos/fruit-sarong.jpg";
-import mirrorDuo from "@/assets/photos/mirror-duo.jpg";
-import noirWall from "@/assets/photos/noir-wall.jpg";
+import { BrandName } from "@/components/store/brand-name";
+import logo from "@/assets/logo.png";
+import founderChildhood from "@/assets/photos/founder-childhood.jpg";
+import cacaoCoconut from "@/assets/photos/cacao-coconut.jpg";
 import palmShore from "@/assets/photos/palm-shore.jpg";
 import sunsetBoard from "@/assets/photos/sunset-board.jpg";
-import terracottaShells from "@/assets/photos/terracotta-shells.jpg";
-import scooterRide from "@/assets/photos/scooter-ride.mp4";
 
 export const Route = createFileRoute("/story")({
   head: () =>
     pageHead(
       "About Us",
-      "Born between the ocean and the city. Meet KALISTÉA: our story, our values and the way we design swimwear.",
+      "Meet Melina, the founder of KALISTÉA: swimwear inspired by the Greek islands, crafted in Greece from ECONYL® regenerated nylon.",
     ),
   component: Story,
 });
 
-const figures: ReadonlyArray<{
-  readonly value: string;
-  readonly label: string;
-  readonly note: string;
-}> = [
-  { value: "2021", label: "THE YEAR WE BEGAN", note: "One sketchbook and a summer by the sea." },
-  { value: "12", label: "CORE SILHOUETTES", note: "Shapes we return to, season after season." },
-  {
-    value: "9",
-    label: "FITTINGS FOR EVERY NEW SHAPE",
-    note: "Tried in motion until it feels right.",
-  },
-  {
-    value: "2",
-    label: "CONSIDERED COLLECTIONS A YEAR",
-    note: "Time to design with care, not haste.",
-  },
-];
-
-const values: ReadonlyArray<{ readonly title: string; readonly copy: string }> = [
-  {
-    title: "FIT COMES FIRST",
-    copy: "Every shape is tried in motion, in water and in the sun before it earns a place in the collection.",
-  },
-  {
-    title: "QUIETLY TIMELESS",
-    copy: "Clean lines and coastal shades, made to mix with the pieces you already love.",
-  },
-  {
-    title: "FEWER, BETTER",
-    copy: "Small, focused collections designed to be worn for many summers.",
-  },
-];
-
-const milestones: ReadonlyArray<{ readonly year: string; readonly copy: string }> = [
-  { year: "2021", copy: "Camille Aravelle sketches the first triangle top in a Marseille studio." },
-  { year: "2022", copy: "The debut capsule: four silhouettes in cacao and ivory." },
-  { year: "2024", copy: "The collection grows to include one-pieces and linen resortwear." },
-  { year: "2026", copy: "The new swim edit arrives, with our warmest palette yet." },
-];
-
 function Story(): ReactElement {
   return (
     <>
-      <section className="about-hero">
-        <PhotoSpread
-          priority
-          photos={[
-            { src: beachHouse, alt: "Standing in the doorway of the KALISTÉA beach house" },
-            { src: palmShore, alt: "Laughing on a palm-lined beach" },
-            { src: mirrorDuo, alt: "Two friends in cacao and sky blue swimwear" },
-          ]}
-        />
-        <div className="about-hero-copy">
-          <span className="eyebrow">ABOUT US</span>
-          <h1>
-            Born between the ocean <i>and the city.</i>
-          </h1>
-        </div>
-      </section>
-      <section className="about-intro">
-        <span className="eyebrow">OUR STORY</span>
-        <h2>For the days that stay with you.</h2>
-        <p>
-          The warm stone beneath your feet. A dip before breakfast. The soft light of a day without
-          plans. KALISTÉA began with the feeling of those moments, and the wish to carry them with
-          us.
-        </p>
-      </section>
-      <section className="story-band">
-        <img
-          src={fruitSarong}
-          alt="A cacao bikini, a sarong and an armful of fruit"
-          loading="lazy"
-        />
-        <div className="story-copy">
-          <span className="eyebrow">A NOTE FROM OUR FOUNDER</span>
-          <h2>
-            Less, <i>but better.</i>
-          </h2>
-          <p>
-            &ldquo;I wanted swimwear that felt as natural as the places that inspired it.
-            Understated, confident and thoughtfully feminine. Something you put on in the morning
-            and forget you are wearing.&rdquo;
-          </p>
-          <span className="eyebrow">CAMILLE ARAVELLE · FOUNDER &amp; CREATIVE DIRECTOR</span>
-        </div>
-      </section>
-      <section className="about-numbers">
-        <img src={sunsetBoard} alt="Carrying a surfboard beneath a palm at sunset" loading="lazy" />
-        <div className="about-numbers-copy">
-          <span className="eyebrow">KALISTÉA IN NUMBERS</span>
-          <h2>
-            Small figures, <i>great care.</i>
-          </h2>
-          <dl className="about-figures">
-            {figures.map((figure) => (
-              <div key={figure.label}>
-                <dt>{figure.label}</dt>
-                <dd className="about-figure-value">{figure.value}</dd>
-                <dd className="about-figure-note">{figure.note}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-      <section className="intention">
-        <div className="intention-heading">
-          <span className="eyebrow">WHAT WE BELIEVE</span>
-          <h2>The way we design.</h2>
-        </div>
-        <div className="intention-grid about-values">
-          {values.map((value, index) => (
-            <article key={value.title}>
-              <span>0{index + 1}</span>
-              <h3>{value.title}</h3>
-              <p>{value.copy}</p>
-            </article>
-          ))}
-        </div>
-        <div className="text-center">
-          <Link to="/sustainability" className="text-link">
-            OUR APPROACH TO SUSTAINABILITY <ArrowRight className="size-4" strokeWidth={1} />
-          </Link>
-        </div>
-      </section>
-      <section className="section-shell about-journey">
-        <div className="about-journey-images">
-          <img src={noirWall} alt="A black triangle top in the evening light" loading="lazy" />
+      <header className="about-header">
+        <img src={logo} alt="" className="about-header-logo" />
+        <h1>ABOUT US</h1>
+        <nav className="about-index" aria-label="On this page">
+          <a href="#founder">01 The Founder</a>
+          <a href="#story">02 The Story</a>
+          <a href="#ethics">03 Sustainability &amp; Ethics</a>
+        </nav>
+      </header>
+
+      <section className="founder" id="founder">
+        <div className="founder-collage">
           <img
-            src={terracottaShells}
-            alt="A terracotta bikini before a curtain of shells"
-            loading="lazy"
+            className="founder-photo"
+            src={cacaoCoconut}
+            alt="Sitting on the sand by the sea in a cacao bikini"
           />
+          <figure className="founder-postcard">
+            <img
+              src={founderChildhood}
+              alt="Melina as a little girl on a Greek beach"
+              loading="lazy"
+            />
+            <figcaption>Greece, every summer</figcaption>
+          </figure>
         </div>
-        <div>
-          <span className="eyebrow">THE JOURNEY</span>
-          <h2 className="section-title mt-3">Summer by summer.</h2>
-          <ol className="about-timeline">
-            {milestones.map((milestone) => (
-              <li key={milestone.year}>
-                <span>{milestone.year}</span>
-                <p>{milestone.copy}</p>
-              </li>
-            ))}
-          </ol>
+        <div className="founder-letter">
+          <span className="chapter-number">01</span>
+          <p className="chapter-eyebrow">BEHIND THE BRAND · THE FOUNDER</p>
+          <span className="founder-rule" aria-hidden="true" />
+          <h2>To Greece, with love.</h2>
+          <p>Hi! I&apos;m Melina.</p>
+          <p>
+            Half Swiss, half Greek, I grew up in Switzerland, but a part of me has always belonged
+            to Greece.
+          </p>
+          <p>
+            I spent every summer of my childhood there, and it&apos;s where some of my happiest
+            memories were made. Endless days by the sea, salty hair, sun-kissed skin and afternoons
+            that slowly turned into evenings. There&apos;s something about Greek summers that has
+            stayed with me ever since.
+          </p>
+          <p>
+            As I&apos;ve grown older and travelled to different corners of the world, one thing has
+            never changed: I feel most alive by the sea. In a bikini, with the sun on my skin and
+            nowhere else I&apos;d rather be. It&apos;s where I feel the happiest, the freest and the
+            most myself.
+          </p>
+          <p>
+            My swimwear brand was born from a desire to share that feeling. To create beautiful
+            pieces that carry a little of that summer magic, wherever life takes you.
+          </p>
+          <p>
+            I hope they accompany you wherever the sun takes you and become part of your own
+            beautiful summer memories.
+          </p>
+          <p>This brand is a little piece of who I am and, above all, my love letter to Greece.</p>
+          <p className="founder-signoff">With love,</p>
+          <p className="founder-signature">Melina Bovier</p>
         </div>
       </section>
-      <section className="about-film">
-        <video
-          src={scooterRide}
-          autoPlay
-          muted
-          loop
-          playsInline
-          controls
-          preload="metadata"
-          aria-label="Film: setting off along the coast road on a yellow scooter"
-        />
-        <div>
-          <span className="eyebrow">A SHORT FILM</span>
-          <h2 className="section-title mt-3">
-            Take the <i>long way.</i>
-          </h2>
-          <p>Swimsuit on, shirt thrown over, nowhere to be before sunset.</p>
-        </div>
-      </section>
-      <section className="about-closing">
-        <h2>
-          Made for <i>your summer.</i>
-        </h2>
-        <Button variant="fashion" asChild>
-          <Link to="/shop" search={{ edit: "new" }}>
-            SHOP NEW ARRIVALS <ArrowRight strokeWidth={1} />
+
+      <section className="chapter" id="story">
+        <div className="chapter-copy">
+          <span className="chapter-number">02</span>
+          <p className="chapter-eyebrow">
+            THE WORLD OF <BrandName />
+          </p>
+          <h2>Where Greek islands kiss the skin.</h2>
+          <p>
+            Inspired by the Greek islands, slow summer days and a life spent by the sea,{" "}
+            <BrandName /> brings a little of Greece into your summer wardrobe.
+          </p>
+          <p>
+            Each swimsuit is named after a Greek island, released in limited quantities and comes
+            with its own postcard, <em>Where Kalistéa Girls Go</em> — a little island guide with
+            tips on where to swim, where to eat and which hidden gems to discover.
+          </p>
+          <p className="chapter-quote">
+            A little piece of Greece to take with you, wherever the sun takes you.
+          </p>
+          <Link to="/shop" className="chapter-link">
+            View all collections
           </Link>
-        </Button>
-        <p>KALISTÉA is a concept brand. People, dates and figures on this page are fictional.</p>
+        </div>
+        <div className="chapter-arch">
+          <img src={palmShore} alt="Laughing on a sunlit beach" loading="lazy" />
+        </div>
+      </section>
+
+      <section className="chapter chapter-reverse" id="ethics">
+        <div className="chapter-arch">
+          <img src={sunsetBoard} alt="Carrying a surfboard into the sea at sunset" loading="lazy" />
+        </div>
+        <div className="chapter-copy">
+          <span className="chapter-number">03</span>
+          <p className="chapter-eyebrow">SUSTAINABILITY &amp; ETHICS</p>
+          <h2>Beauty with intention.</h2>
+          <p className="chapter-lead">Inspired by Greece, made for the sea.</p>
+          <p>
+            With the sea at the heart of <BrandName />, being mindful of how each piece is made is a
+            natural part of the brand.
+          </p>
+          <p>
+            Every swimsuit is crafted in Greece using ECONYL® regenerated nylon, a fibre made from
+            nylon waste such as discarded fishing nets and fabric scraps, giving existing materials
+            a second life without compromising on quality, comfort or style.
+          </p>
+          <p>
+            By choosing to produce in Europe, <BrandName /> values local craftsmanship, quality and
+            a more considered approach to production, while staying true to its Greek roots.
+          </p>
+          <p>
+            Each design is produced in limited quantities to help minimise overproduction, with a
+            focus on quality and timeless designs that can be worn season after season.
+          </p>
+          <Link to="/shop" search={{ edit: "new" }} className="chapter-link">
+            Shop new arrivals
+          </Link>
+        </div>
+      </section>
+
+      <section className="about-services">
+        <div>
+          <Send strokeWidth={1.1} />
+          <h3>HERE FOR YOU</h3>
+          <p>
+            Write to us on{" "}
+            <a href="https://www.instagram.com/kalisteaswim/" target="_blank" rel="noreferrer">
+              Instagram
+            </a>{" "}
+            or through our{" "}
+            <Link to="/info/$slug" params={{ slug: "contact" }}>
+              contact page
+            </Link>
+            .
+          </p>
+        </div>
+        <div>
+          <Truck strokeWidth={1.1} />
+          <h3>FREE EXPRESS SHIPPING</h3>
+          <p>On every order over $250.</p>
+        </div>
       </section>
     </>
   );
