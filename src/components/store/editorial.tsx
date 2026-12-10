@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BrandText } from "@/components/store/brand-name";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import marketDuo from "@/assets/photos/market-duo.jpg";
 import marketFruit from "@/assets/photos/market-fruit.jpg";
@@ -10,6 +11,9 @@ import mirrorDuo from "@/assets/photos/mirror-duo.jpg";
 import sunsetBoard from "@/assets/photos/sunset-board.jpg";
 import terracottaDuo from "@/assets/photos/terracotta-duo.jpg";
 import yellowScooter from "@/assets/photos/yellow-scooter.jpg";
+import palmShore from "@/assets/photos/palm-shore.jpg";
+import cacaoCoconut from "@/assets/photos/cacao-coconut.jpg";
+import terracottaShells from "@/assets/photos/terracotta-shells.jpg";
 
 export const principles: readonly { readonly title: string; readonly copy: string }[] = [
   {
@@ -53,6 +57,52 @@ export function IntentionSection(): ReactElement {
         <Link to="/sustainability" className="text-link">
           OUR APPROACH TO SUSTAINABILITY <ArrowRight className="size-4" strokeWidth={1} />
         </Link>
+      </div>
+    </section>
+  );
+}
+const islandStories = [
+  {
+    title: "Our Story",
+    image: palmShore,
+    alt: "Laughing on a palm-lined beach",
+    copy: "Born from long summers on the Greek islands, KALISTÉA carries the light, the salt and the slow rhythm of the Aegean into every piece.",
+  },
+  {
+    title: "Sustainability",
+    image: cacaoCoconut,
+    alt: "Resting on the sand in a cacao underwire bikini",
+    copy: "We choose considered fabrics and timeless cuts, designing pieces to be worn summer after summer rather than for a single season.",
+  },
+  {
+    title: "Ethics",
+    image: terracottaShells,
+    alt: "A terracotta bandeau among seashells",
+    copy: "We believe in responsibility beyond the product: fair partnerships, clear information and respect for the sea that inspires us.",
+  },
+];
+export function IslandsSection(): ReactElement {
+  return (
+    <section className="islands">
+      <div className="islands-heading">
+        <h2>Where Greek islands kiss the skin</h2>
+        <p>Inspired by Greece, designed for the sea</p>
+      </div>
+      <div className="islands-grid">
+        {islandStories.map((story) => (
+          <article key={story.title}>
+            <img src={story.image} alt={story.alt} loading="lazy" />
+            <h3>{story.title}</h3>
+            <p>
+              <BrandText text={story.copy} />
+            </p>
+          </article>
+        ))}
+      </div>
+      <div className="islands-action">
+        <Button variant="fashionOutline" className="px-12" asChild>
+          <Link to="/story">LEARN MORE</Link>
+        </Button>
       </div>
     </section>
   );

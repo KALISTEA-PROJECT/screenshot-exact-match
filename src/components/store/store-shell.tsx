@@ -6,7 +6,29 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { useStore } from "@/components/store/store-context";
 import { BrandName } from "@/components/store/brand-name";
-import { products, formatPrice, bagSubtotal, shippingMessage } from "@/lib/catalog";
+import { InstagramIcon, PaymentBadges } from "@/components/store/footer-icons";
+import { products, formatPrice, bagSubtotal, shippingMessage, findVariant } from "@/lib/catalog";
+import logo from "@/assets/logo.png";
+import goldenPalms from "@/assets/photos/golden-palms.jpg";
+import plumTriangle from "@/assets/photos/plum-triangle.jpg";
+import terracottaDuo from "@/assets/photos/terracotta-duo.jpg";
+import mirrorDuo from "@/assets/photos/mirror-duo.jpg";
+import stripeKnitNight from "@/assets/photos/stripe-knit-night.jpg";
+import marketDuo from "@/assets/photos/market-duo.jpg";
+import noirWall from "@/assets/photos/noir-wall.jpg";
+import skySurf from "@/assets/photos/sky-surf.jpg";
+
+const instagramUrl = "https://www.instagram.com/kalisteaswim/";
+const instagramPhotos = [
+  { src: goldenPalms, alt: "Golden hour beneath the palms" },
+  { src: plumTriangle, alt: "A plum triangle bikini by the sea" },
+  { src: terracottaDuo, alt: "A slow afternoon in warm earth tones" },
+  { src: mirrorDuo, alt: "Cacao and sky blue sets at the beach house" },
+  { src: stripeKnitNight, alt: "A striped knit dress on the sand at night" },
+  { src: marketDuo, alt: "Plum and coral bikinis beside the fruit stall" },
+  { src: noirWall, alt: "A black triangle top in the evening light" },
+  { src: skySurf, alt: "A sky blue bikini with a surfboard" },
+];
 
 export function StoreHeader(): ReactElement {
   const location = useLocation();
@@ -40,13 +62,9 @@ export function StoreHeader(): ReactElement {
         <div className="header-inner">
           <nav className="nav-links" aria-label="Main navigation">
             <Link to="/shop">SHOP</Link>
-            <Link to="/shop" search={{ edit: "new" }}>
-              NEW ARRIVALS
-            </Link>
-            <Link to="/campaigns">COLLECTIONS</Link>
-            <Link to="/story">ABOUT</Link>
-            <Link to="/sustainability" className="nav-extra">
-              OUR APPROACH
+            <Link to="/story">ABOUT US</Link>
+            <Link to="/info/$slug" params={{ slug: "contact" }}>
+              CONTACT
             </Link>
           </nav>
           <div className="mobile-menu">
@@ -148,50 +166,7 @@ export function StoreHeader(): ReactElement {
                   setPanel("");
                 }}
               >
-                Shop all
-              </Link>
-              <Link
-                to="/shop"
-                search={{ edit: "new" }}
-                onClick={() => {
-                  setPanel("");
-                }}
-              >
-                New arrivals
-              </Link>
-              <Link
-                to="/campaigns"
-                onClick={() => {
-                  setPanel("");
-                }}
-              >
-                Collections
-              </Link>
-              <Link
-                to="/shop"
-                search={{ category: "Swimwear" }}
-                onClick={() => {
-                  setPanel("");
-                }}
-              >
-                Swimwear
-              </Link>
-              <Link
-                to="/shop"
-                search={{ category: "Resortwear" }}
-                onClick={() => {
-                  setPanel("");
-                }}
-              >
-                Resortwear
-              </Link>
-              <Link
-                to="/sustainability"
-                onClick={() => {
-                  setPanel("");
-                }}
-              >
-                Sustainability
+                Shop
               </Link>
               <Link
                 to="/story"
@@ -200,6 +175,15 @@ export function StoreHeader(): ReactElement {
                 }}
               >
                 About us
+              </Link>
+              <Link
+                to="/info/$slug"
+                params={{ slug: "contact" }}
+                onClick={() => {
+                  setPanel("");
+                }}
+              >
+                Contact
               </Link>
               <Button
                 variant="fashionIcon"
@@ -376,11 +360,13 @@ export function StorePanels(): ReactElement {
                   }
                   return (
                     <article className="bag-item" key={`${item.productId}-${item.size}`}>
-                      <img src={product.image} alt={product.name} />
+                      <img src={findVariant(product, item.color).images[0]} alt={product.name} />
                       <div>
                         <h3>{product.name}</h3>
                         <p>
-                          {product.color} / Size {item.size}
+                          {item.size.includes("/")
+                            ? item.size
+                            : `${product.color} / Size ${item.size}`}
                         </p>
                         <span className="text-xs">
                           {formatPrice(product.price * item.quantity)}
@@ -474,162 +460,137 @@ export function StoreFooter(): ReactElement {
   const [notice, setNotice] = useState(false);
   return (
     <>
-      <section className="newsletter">
-        <div>
-          <span className="eyebrow">LET THE GOOD DAYS FIND YOU</span>
-          <h2 className="mt-3">Join the summer list.</h2>
-          <p>
-            New collections, quiet escapes and stories from the world of <BrandName />. A little
-            sunshine, delivered.
-          </p>
-        </div>
-        <form
-          className="newsletter-form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            setNotice(true);
-          }}
-        >
-          <div className="newsletter-input">
-            <input
-              required
-              type="email"
-              aria-label="Your email address"
-              placeholder="Your email address"
-              value={email}
-              onChange={(event) => {
-                setEmail(event.target.value);
-              }}
-            />
-            <Button variant="fashionIcon" type="submit" className="text-[10px]">
-              SUBSCRIBE <ArrowRight strokeWidth={1} />
-            </Button>
+      <section className="insta-strip" aria-label="KALISTÉA on Instagram">
+        <a className="insta-handle" href={instagramUrl} target="_blank" rel="noreferrer">
+          @KALISTEASWIM
+        </a>
+        <div className="insta-track-window">
+          <div className="insta-track">
+            {[...instagramPhotos, ...instagramPhotos].map((photo, index) => (
+              <a
+                key={`${photo.src}-${index}`}
+                href={instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                tabIndex={index < instagramPhotos.length ? 0 : -1}
+                aria-hidden={index >= instagramPhotos.length}
+              >
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+              </a>
+            ))}
           </div>
-          <p className="text-[9px] mt-3 text-muted-foreground" role="status">
-            {notice
-              ? "The summer list opens at launch. Your email has not been saved or sent."
-              : "By subscribing, you agree to our Privacy Policy."}
-          </p>
-        </form>
+        </div>
       </section>
       <footer className="footer">
-        <div className="footer-columns">
-          <div className="footer-brand">
-            <Link to="/" className="wordmark">
-              KALISTÉA
-            </Link>
-            <p>
-              For the sun. For the sea.
-              <br />
-              For the way you feel.
+        <div className="footer-hero">
+          <Link to="/" className="footer-logo" aria-label="KALISTÉA home">
+            <span className="footer-logo-name">KALISTÉA</span>
+            <img src={logo} alt="" />
+          </Link>
+          <form
+            className="footer-signup"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setNotice(true);
+            }}
+          >
+            <h2>
+              BECOME A <BrandName /> GIRL
+            </h2>
+            <p className="footer-signup-lead">Join our inner circle</p>
+            <p>Get 10% off your first order + early access to drops</p>
+            <div className="footer-signup-input">
+              <input
+                required
+                type="email"
+                aria-label="Your email address"
+                placeholder="YOUR EMAIL"
+                value={email}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                }}
+              />
+              <button type="submit">JOIN</button>
+            </div>
+            <p className="footer-signup-note" role="status">
+              {notice
+                ? "The inner circle opens at launch. Your email has not been saved or sent."
+                : "By joining, you agree to our Privacy Policy."}
             </p>
-          </div>
+          </form>
+        </div>
+        <div className="footer-columns">
           <div>
-            <h3>SHOP</h3>
+            <h3>Customer Care</h3>
             <ul>
-              {[
-                "New Arrivals",
-                "Swimwear",
-                "Bikini Tops",
-                "Bikini Bottoms",
-                "One-Pieces",
-                "Resortwear",
-              ].map((category) => (
-                <li key={category}>
-                  <Link
-                    to="/shop"
-                    search={category === "New Arrivals" ? { edit: "new" } : { category }}
-                  >
-                    {category}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link to="/info/$slug" params={{ slug: "contact" }}>
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/info/$slug" params={{ slug: "shipping-delivery" }}>
+                  Shipping
+                </Link>
+              </li>
+              <li>
+                <Link to="/info/$slug" params={{ slug: "returns-exchanges" }}>
+                  Returns
+                </Link>
+              </li>
+              <li>
+                <Link to="/info/$slug" params={{ slug: "refund-policy" }}>
+                  Refund Policy
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
-            <h3>
-              THE WORLD OF <BrandName />
-            </h3>
+            <h3>Legal</h3>
+            <ul>
+              <li>
+                <Link to="/info/$slug" params={{ slug: "privacy-policy" }}>
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/info/$slug" params={{ slug: "terms" }}>
+                  T&amp;C
+                </Link>
+              </li>
+              <li>
+                <Link to="/info/$slug" params={{ slug: "terms-of-service" }}>
+                  Terms of Service
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Brand</h3>
             <ul>
               <li>
                 <Link to="/story">About Us</Link>
               </li>
               <li>
-                <Link to="/sustainability">Sustainability</Link>
-              </li>
-              <li>
-                <Link to="/campaigns">The Summer Journal</Link>
-              </li>
-              <li>
-                <Link to="/campaigns">Campaigns</Link>
+                <Link to="/shop">Shop All</Link>
               </li>
             </ul>
           </div>
           <div>
-            <h3>HERE TO HELP</h3>
-            <ul>
-              {["Contact", "Shipping & Delivery", "Returns & Exchanges", "Size Guide", "FAQ"].map(
-                (label) => (
-                  <li key={label}>
-                    <Link
-                      to="/info/$slug"
-                      params={{
-                        slug: label.toLowerCase().replaceAll(" & ", "-").replaceAll(" ", "-"),
-                      }}
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ),
-              )}
-            </ul>
-          </div>
-          <div>
-            <h3>FIND US ELSEWHERE</h3>
-            <ul>
-              <li>
-                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
-                  Instagram ↗
-                </a>
-              </li>
-              <li>
-                <a href="https://www.pinterest.com/" target="_blank" rel="noreferrer">
-                  Pinterest ↗
-                </a>
-              </li>
-              <li>
-                <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer">
-                  TikTok ↗
-                </a>
-              </li>
-            </ul>
+            <h3>Social</h3>
+            <div className="footer-social">
+              <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram">
+                <InstagramIcon />
+              </a>
+            </div>
+            <h3 className="footer-subheading">Payment</h3>
+            <PaymentBadges />
           </div>
         </div>
         <div className="footer-bottom">
-          <div>
-            <select aria-label="Delivery country" defaultValue="United States">
-              <option>United States</option>
-              <option>France</option>
-              <option>United Kingdom</option>
-              <option>Australia</option>
-            </select>
-            <span>USD $</span>
-          </div>
-          <div>
-            <span>
-              © 2026 <BrandName /> Swim
-            </span>
-            <Link to="/info/$slug" params={{ slug: "privacy-policy" }}>
-              Privacy Policy
-            </Link>
-            <Link to="/info/$slug" params={{ slug: "terms" }}>
-              Terms
-            </Link>
-            <Link to="/info/$slug" params={{ slug: "cookie-policy" }}>
-              Cookies
-            </Link>
-          </div>
-          <span>DESIGNED FOR ENDLESS SUMMER</span>
+          <span>
+            © 2026 <BrandName /> SWIM
+          </span>
         </div>
       </footer>
     </>
