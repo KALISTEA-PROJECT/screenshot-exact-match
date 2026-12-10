@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/store/product-card";
 import { Button } from "@/components/ui/button";
 import { products } from "@/lib/catalog";
 import { pageHead } from "@/lib/page-head";
+import { BrandName } from "@/components/store/brand-name";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: z.object({
@@ -51,7 +52,9 @@ function Shop() {
   return (
     <>
       <section className="collection-heading">
-        <span className="eyebrow">THE KALISTÉA COLLECTION</span>
+        <span className="eyebrow">
+          THE <BrandName /> COLLECTION
+        </span>
         <h1>
           {search.edit === "new" ? "New arrivals" : category === "All" ? "The swim edit" : category}
         </h1>

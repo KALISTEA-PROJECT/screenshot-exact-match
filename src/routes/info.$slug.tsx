@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/page-head";
+import { BrandName, BrandText } from "@/components/store/brand-name";
 const pages: readonly { readonly slug: string; readonly title: string; readonly text: string }[] = [
   {
     slug: "contact",
@@ -60,9 +61,13 @@ function Information() {
   const page = Route.useLoaderData();
   return (
     <section className="information-page">
-      <span className="eyebrow">KALISTÉA · HERE TO HELP</span>
+      <span className="eyebrow">
+        <BrandName /> · HERE TO HELP
+      </span>
       <h1>{page.title}</h1>
-      <p>{page.text}</p>
+      <p>
+        <BrandText text={page.text} />
+      </p>
     </section>
   );
 }

@@ -5,6 +5,7 @@ import { ArrowRight, Heart, Menu, Minus, Plus, Search, ShoppingBag, User } from 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { useStore } from "@/components/store/store-context";
+import { BrandName } from "@/components/store/brand-name";
 import { products, formatPrice, bagSubtotal, shippingMessage } from "@/lib/catalog";
 
 export function StoreHeader(): ReactElement {
@@ -124,13 +125,15 @@ export function StoreHeader(): ReactElement {
       >
         <SheetContent className="w-full sm:max-w-md p-7">
           <SheetTitle className="panel-title">
-            {panel === "search"
-              ? "Find your summer"
-              : panel === "wishlist"
-                ? "Your wishlist"
-                : panel === "account"
-                  ? "Your account"
-                  : "KALISTÉA"}
+            {panel === "search" ? (
+              "Find your summer"
+            ) : panel === "wishlist" ? (
+              "Your wishlist"
+            ) : panel === "account" ? (
+              "Your account"
+            ) : (
+              <BrandName />
+            )}
           </SheetTitle>
           <SheetDescription className="sr-only">
             {panel === "search"
@@ -476,7 +479,7 @@ export function StoreFooter(): ReactElement {
           <span className="eyebrow">LET THE GOOD DAYS FIND YOU</span>
           <h2 className="mt-3">Join the summer list.</h2>
           <p>
-            New collections, quiet escapes and stories from the world of KALISTÉA. A little
+            New collections, quiet escapes and stories from the world of <BrandName />. A little
             sunshine, delivered.
           </p>
         </div>
@@ -544,7 +547,9 @@ export function StoreFooter(): ReactElement {
             </ul>
           </div>
           <div>
-            <h3>THE WORLD OF KALISTÉA</h3>
+            <h3>
+              THE WORLD OF <BrandName />
+            </h3>
             <ul>
               <li>
                 <Link to="/story">About Us</Link>
@@ -611,7 +616,9 @@ export function StoreFooter(): ReactElement {
             <span>USD $</span>
           </div>
           <div>
-            <span>© 2026 KALISTÉA Swim</span>
+            <span>
+              © 2026 <BrandName /> Swim
+            </span>
             <Link to="/info/$slug" params={{ slug: "privacy-policy" }}>
               Privacy Policy
             </Link>

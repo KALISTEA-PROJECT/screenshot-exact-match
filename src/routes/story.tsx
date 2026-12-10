@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/page-head";
+import { BrandName } from "@/components/store/brand-name";
 import { PhotoSpread } from "@/components/store/photo-spread";
 import beachHouse from "@/assets/photos/beach-house.jpg";
 import fruitSarong from "@/assets/photos/fruit-sarong.jpg";
@@ -87,8 +88,8 @@ function Story(): ReactElement {
         <h2>For the days that stay with you.</h2>
         <p>
           The warm stone beneath your feet. A dip before breakfast. The soft light of a day without
-          plans. KALISTÉA began with the feeling of those moments, and the wish to carry them with
-          us.
+          plans. <BrandName /> began with the feeling of those moments, and the wish to carry them
+          with us.
         </p>
       </section>
       <section className="story-band">
@@ -113,7 +114,9 @@ function Story(): ReactElement {
       <section className="about-numbers">
         <img src={sunsetBoard} alt="Carrying a surfboard beneath a palm at sunset" loading="lazy" />
         <div className="about-numbers-copy">
-          <span className="eyebrow">KALISTÉA IN NUMBERS</span>
+          <span className="eyebrow">
+            <BrandName /> IN NUMBERS
+          </span>
           <h2>
             Small figures, <i>great care.</i>
           </h2>
@@ -198,7 +201,9 @@ function Story(): ReactElement {
             SHOP NEW ARRIVALS <ArrowRight strokeWidth={1} />
           </Link>
         </Button>
-        <p>KALISTÉA is a concept brand. People, dates and figures on this page are fictional.</p>
+        <p>
+          <BrandName /> is a concept brand. People, dates and figures on this page are fictional.
+        </p>
       </section>
     </>
   );

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/store/product-card";
+import { BrandName } from "@/components/store/brand-name";
 import { IntentionSection, Lookbook } from "@/components/store/editorial";
 import { products } from "@/lib/catalog";
 import { pageHead } from "@/lib/page-head";
@@ -44,7 +45,9 @@ function Index() {
           ]}
         />
         <div className="hero-content">
-          <span className="eyebrow">KALISTÉA · SUMMER 2026</span>
+          <span className="eyebrow">
+            <BrandName /> · SUMMER 2026
+          </span>
           <h1>
             The new
             <br />
@@ -183,7 +186,7 @@ function Index() {
             confidence and effortless summer days. A feeling, more than a destination.
           </p>
           <Link to="/story" className="text-link">
-            THE KALISTÉA STORY <ArrowRight className="size-4" strokeWidth={1} />
+            THE <BrandName /> STORY <ArrowRight className="size-4" strokeWidth={1} />
           </Link>
         </div>
       </section>
